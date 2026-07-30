@@ -1,0 +1,7 @@
+const root=document.documentElement;
+root.dataset.theme=localStorage.getItem('cp-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+document.getElementById('themeBtn').addEventListener('click',()=>{const t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;localStorage.setItem('cp-theme',t)});
+const header=document.querySelector('.header');addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>20));
+const menuBtn=document.querySelector('.menu-btn'),menu=document.querySelector('.menu');menuBtn.addEventListener('click',()=>{const open=menu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',open)});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear().toLocaleString('fa-IR',{useGrouping:false});
+const lightbox=document.getElementById('lightbox');document.querySelectorAll('.gallery-item[data-src]').forEach(item=>item.addEventListener('click',()=>{lightbox.querySelector('img').src=item.dataset.src;lightbox.classList.add('open');lightbox.setAttribute('aria-hidden','false')}));function closeLightbox(){lightbox.classList.remove('open');lightbox.setAttribute('aria-hidden','true')}lightbox.querySelector('button').addEventListener('click',closeLightbox);lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox()});addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
